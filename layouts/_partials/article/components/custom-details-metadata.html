@@ -2,9 +2,9 @@
     {{ $showDate := not .Date.IsZero }}
     {{ $showFooter := or $showDate $showReadingTime }}
     {{ if $showFooter }}
-    <footer class="article-time">
+    <footer class="article-meta">
         {{ if $showDate }}
-            <section>
+            <section class="inline-meta">
                 {{ partial "helper/icon" "date" }}
                 <time class="article-time--published" datetime="{{ .Date.Format ("2006-01-02") }}">
                     {{- .Date.Format (or .Site.Params.dateFormat.published "Jan 02, 2006") -}}
@@ -12,7 +12,7 @@
             </section>
 
         {{- if ne .Lastmod .Date -}}
-            <section>
+            <section class="inline-meta">
                 {{ partial "helper/icon" "clock" }}
                 {{/* Broken translation here to quickly shorten the text without overriding localization generally */}}
                 Updated
@@ -23,7 +23,7 @@
         {{ end }}
 
         {{ if $showReadingTime }}
-            <section>
+            <section class="inline-meta">
                 {{ partial "helper/icon" "clock" }}
                 <time class="article-time--reading" datetime="{{.ReadingTime}}m">
                     {{.ReadingTime }} 
